@@ -1,0 +1,26 @@
+# The merge gate for this fork, run by the house Woodpecker server on llmbox
+# (elight/llmbox ADR-222). No webhook: an in-box poller notices branch heads
+# moving and triggers builds, so they arrive as `manual` events — hence
+# `manual` in `when:`. Poller registration is one env file:
+# elight/llmbox services/ci/watch/btop-gddr6.env
+#
+# BUILD-ONLY gate (card rule: C/C++ repos build, nothing more). The fork is one
+# patch commit over an upstream release tag (AGENTS.md), so the meaningful CI
+# question is exactly one: does the fork still compile? Upstream owns style
+# and tests. Measured 2026-12-10 in the gate's image (gcc:14 — C++23 floor,
+# same GCC series AGENTS.md names): `make -j GPU_SUPPORT=true` green in 47s.
+# The fork's runtime proof (live GDDR6 temperatures via the feed) stays
+# manual — a container without NVIDIA hardware cannot make it.
+
+when:
+  event: [push, pull_request, manual]
+
+labels:
+  role: fast
+
+steps:
+  - name: gate
+    image: gcc:14
+    commands:
+      - "make clean"
+      - "make -j$(nproc) GPU_SUPPORT=true"

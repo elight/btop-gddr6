@@ -88,3 +88,8 @@ CMakeUserPresets.json
 
 # CLion
 cmake-build-*
+
+# Woodpecker CI config must be tracked; upstream .gitignore ignores all
+# dot-directories (.*/) — this negation is the gate itself being landable
+# (t_aadcebe0).
+!.woodpecker/
