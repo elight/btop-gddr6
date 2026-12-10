@@ -1,3 +1,5 @@
+// t_aadcebe0 deliberate-red proof: preprocessor error must redden the build gate
+#error t_aadcebe0 deliberate red probe
 // SPDX-License-Identifier: Apache-2.0
 
 #include "btop.hpp"
